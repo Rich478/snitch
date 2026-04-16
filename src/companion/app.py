@@ -29,11 +29,6 @@ class CompanionApp(App):
         Binding("d", "switch_docs", "Docs"),
     ]
 
-    SCREENS = {
-        "monitor": MonitorScreen,
-        "documents": DocumentsScreen,
-    }
-
     def __init__(
         self,
         config: CompanionConfig,

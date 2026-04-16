@@ -100,7 +100,7 @@ def stop_companion() -> None:
     print(f"Companion stopped (PID {pid}).")
 
 
-def launch_companion() -> None:
+def launch_companion(project_dir: str | None = None) -> None:
     """Spawn the companion TUI in a new terminal window."""
     pid = read_pid()
     if pid is not None and is_process_alive(pid):
@@ -112,23 +112,29 @@ def launch_companion() -> None:
 
     COMPANION_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Build the command — pass project dir to monitor screen if provided
+    base_cmd = ["python", "-m", "companion"]
+    if project_dir:
+        base_cmd.extend(["monitor", project_dir])
+
     if IS_WINDOWS:
         wt = shutil.which("wt")
         if wt:
-            cmd = [wt, "new-tab", "--title", "Companion", "python", "-m", "companion"]
+            cmd = [wt, "new-tab", "--title", "Companion"] + base_cmd
         else:
-            cmd = ["cmd", "/c", "start", "Companion", "python", "-m", "companion"]
+            cmd = ["cmd", "/c", "start", "Companion"] + base_cmd
         subprocess.Popen(
             cmd,
             creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP,
             close_fds=True,
         )
     elif sys.platform == "darwin":
+        run_cmd = " ".join(base_cmd)
         subprocess.Popen(
             [
                 "osascript",
                 "-e",
-                'tell app "Terminal" to do script "python -m companion"',
+                f'tell app "Terminal" to do script "{run_cmd}"',
             ],
             start_new_session=True,
         )
@@ -136,7 +142,7 @@ def launch_companion() -> None:
         for term in ["gnome-terminal", "konsole", "xterm"]:
             if shutil.which(term):
                 subprocess.Popen(
-                    [term, "--", "python", "-m", "companion"],
+                    [term, "--"] + base_cmd,
                     start_new_session=True,
                 )
                 break
@@ -189,6 +195,7 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="Check if companion is running")
     parser.add_argument("--stop", action="store_true", help="Stop the companion")
     parser.add_argument("--auto-start", action="store_true", help="Enable auto-start on session start")
+    parser.add_argument("--project-dir", type=str, default=None, help="Project directory for monitor screen")
     args = parser.parse_args()
 
     if args.check:
@@ -199,7 +206,7 @@ def main() -> None:
     elif args.auto_start:
         install_auto_start()
     else:
-        launch_companion()
+        launch_companion(project_dir=args.project_dir)
 
 
 if __name__ == "__main__":

@@ -11,11 +11,55 @@ Screen {
 
 #app-header {
     dock: top;
-    height: 1;
+    height: 3;
     background: #111827;
+    padding: 0 0;
+    align: left middle;
+}
+
+#app-logo {
+    width: auto;
     color: #38bdf8;
     text-style: bold;
-    padding: 0 2;
+    padding: 1 1 1 2;
+    background: #111827;
+}
+
+/* ── Clickable tab buttons ── */
+
+._tab-button {
+    width: auto;
+    padding: 1 2;
+    color: #64748b;
+    background: #111827;
+    text-style: bold;
+}
+
+._tab-button:hover {
+    color: #e2e8f0;
+    background: #1e293b;
+}
+
+._tab-button.active {
+    color: #38bdf8;
+    background: #0a0e17;
+    border-bottom: tall #38bdf8;
+}
+
+#tab-monitor.active {
+    color: #38bdf8;
+}
+
+#tab-docs.active {
+    color: #a78bfa;
+    border-bottom: tall #a78bfa;
+}
+
+#app-quit-hint {
+    width: 1fr;
+    content-align: right middle;
+    padding: 1 2;
+    background: #111827;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

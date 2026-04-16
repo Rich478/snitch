@@ -6,30 +6,14 @@ import atexit
 import os
 from pathlib import Path
 
-from textual.app import App, ComposeResult
+from textual.app import App
 from textual.binding import Binding
-from textual.containers import Horizontal
-from textual.events import Click
-from textual.widgets import Static
 
 from .config import CompanionConfig
 from .core.events import FileSystemEvent, MarkdownFileEvent
 from .core.watcher import UnifiedWatcher
 from .documents.screen import DocumentsScreen
 from .monitor.screen import MonitorScreen
-
-
-class _TabButton(Static):
-    """A clickable tab in the header bar."""
-
-    DEFAULT_CLASSES = "_tab-button"
-
-    def __init__(self, label: str, screen_name: str, **kwargs) -> None:
-        super().__init__(label, **kwargs)
-        self.screen_name = screen_name
-
-    def on_click(self, event: Click) -> None:
-        self.app.action_switch_to(self.screen_name)
 
 
 class CompanionApp(App):
@@ -56,24 +40,6 @@ class CompanionApp(App):
         self._watcher: UnifiedWatcher | None = None
         self._current_screen_name: str = config.default_screen
 
-    def compose(self) -> ComposeResult:
-        with Horizontal(id="app-header"):
-            yield Static("  COMPANION ", id="app-logo")
-            yield _TabButton(" \U0001f441 Monitor ", "monitor", id="tab-monitor")
-            yield _TabButton(" \U0001f4c4 Docs ", "documents", id="tab-docs")
-            yield Static(" [dim #64748b]q Quit[/]", id="app-quit-hint")
-
-    def _update_tab_highlights(self) -> None:
-        """Update tab visual state to reflect the active screen."""
-        monitor_tab = self.query_one("#tab-monitor", _TabButton)
-        docs_tab = self.query_one("#tab-docs", _TabButton)
-        if self._current_screen_name == "monitor":
-            monitor_tab.add_class("active")
-            docs_tab.remove_class("active")
-        else:
-            monitor_tab.remove_class("active")
-            docs_tab.add_class("active")
-
     def on_mount(self) -> None:
         self.config.ensure_dirs()
 
@@ -98,7 +64,6 @@ class CompanionApp(App):
 
         # Push the default screen
         self.push_screen(self._current_screen_name)
-        self._update_tab_highlights()
 
         # PID file management
         self._write_pid_file()
@@ -110,7 +75,6 @@ class CompanionApp(App):
         if self._current_screen_name != screen_name:
             self.switch_screen(screen_name)
             self._current_screen_name = screen_name
-            self._update_tab_highlights()
 
     def action_switch_monitor(self) -> None:
         self.action_switch_to("monitor")

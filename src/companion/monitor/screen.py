@@ -26,6 +26,7 @@ from ..constants import (
 from ..helpers import get_git_status
 from ..core.events import ClaudeToolEvent, FileSystemEvent
 from ..core.transcript import TranscriptTailer, find_session_dir
+from ..tab_bar import TabBar
 from .activity_feed import ActivityFeed
 from .file_preview import FilePreview
 from .legend import Legend
@@ -54,6 +55,7 @@ class MonitorScreen(Screen):
         self._maintenance_timer = None
 
     def compose(self) -> ComposeResult:
+        yield TabBar(active="monitor")
         with Horizontal(id="monitor-main"):
             with Vertical(id="monitor-tree-panel"):
                 yield ProjectTree(self.watch_path, id="monitor-project-tree")

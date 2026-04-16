@@ -14,6 +14,7 @@ from textual.widgets import Markdown, Static
 from .. import clipboard
 from ..config import CompanionConfig
 from ..core.events import MarkdownFileEvent
+from ..tab_bar import TabBar
 from .editor_screen import EditorScreen
 from .file_sidebar import FileEntry, FileSidebar
 
@@ -36,6 +37,7 @@ class DocumentsScreen(Screen):
         self._debounce_gen: dict[Path, int] = {}
 
     def compose(self) -> ComposeResult:
+        yield TabBar(active="documents")
         with Horizontal(id="docs-main"):
             yield FileSidebar(id="docs-sidebar")
             with Vertical(id="docs-document-container"):

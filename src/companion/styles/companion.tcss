@@ -7,9 +7,9 @@ Screen {
     background: #0a0e17;
 }
 
-/* ── App Header (persistent across screens) ── */
+/* ── Tab bar (rendered at top of every screen) ── */
 
-#app-header {
+TabBar {
     dock: top;
     height: 3;
     background: #111827;
@@ -17,7 +17,7 @@ Screen {
     align: left middle;
 }
 
-#app-logo {
+.tab-logo {
     width: auto;
     color: #38bdf8;
     text-style: bold;
@@ -25,9 +25,7 @@ Screen {
     background: #111827;
 }
 
-/* ── Clickable tab buttons ── */
-
-._tab-button {
+TabButton {
     width: auto;
     padding: 1 2;
     color: #64748b;
@@ -35,27 +33,24 @@ Screen {
     text-style: bold;
 }
 
-._tab-button:hover {
+TabButton:hover {
     color: #e2e8f0;
     background: #1e293b;
 }
 
-._tab-button.active {
+#tab-monitor.active {
     color: #38bdf8;
     background: #0a0e17;
     border-bottom: tall #38bdf8;
 }
 
-#tab-monitor.active {
-    color: #38bdf8;
-}
-
 #tab-docs.active {
     color: #a78bfa;
+    background: #0a0e17;
     border-bottom: tall #a78bfa;
 }
 
-#app-quit-hint {
+.tab-quit-hint {
     width: 1fr;
     content-align: right middle;
     padding: 1 2;

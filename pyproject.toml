@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "companion"
+name = "snitch"
 version = "0.2.0"
-description = "Companion TUI for Claude Code — monitor, view, edit, and copy outputs"
+description = "A second-screen TUI for Claude Code. Tells you what it's doing, catches what it writes."
 requires-python = ">=3.10"
 dependencies = [
     "textual>=0.79.0",
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-companion = "companion.__main__:main"
+snitch = "snitch.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
